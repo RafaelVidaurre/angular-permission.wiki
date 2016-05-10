@@ -2,17 +2,17 @@ Before start
 ----------------------------
 
 Make sure you are familiar with:
-- [Installation guide for ui-router](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/1-installation.md)
-- [Usage in ui-router states](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md)
-- [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)   
-- [Manging roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md)   
+- [Installation guide for ui-router](Installation-guide-for-ui-router)
+- [Usage in ui-router states](Usage-in-ui-router-states)
+- [Managing permissions](Managing-permissions)
+- [Manging roles](Managing-roles) 
 
 Overview
 ----------------------------
 
-1. [Event $stateChangePermissionStart](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md#statechangepermissionstart)
-2. [Event $stateChangePermissionAccepted](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md#statechangepermissionaccepted)
-3. [Event $stateChangePermissionDenied](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md#statechangepermissiondenied-)
+1. [Event $stateChangePermissionStart](#statechangepermissionstart)
+2. [Event $stateChangePermissionAccepted](#statechangepermissionaccepted)
+3. [Event $stateChangePermissionDenied](#statechangepermissiondenied-)
 
 $stateChangePermissionStart
 ----------------------------
@@ -43,5 +43,5 @@ $rootScope.$on('$stateChangePermissionDenied', function(event, toState, toParams
 
 ----------------------------
 
-| **Next to read**: :point_right: [Transition properties](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md) |
+| **Next to read**: :point_right: [Transition properties](TransitionProperties-object-in-ui-router) |
 | --- |
