@@ -1,18 +1,18 @@
 ![logo](http://i.imgsafe.org/5f1b7b3.jpg)
 
 - Basics
-  - [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)
-  - [Managing roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md)
-  - [Controlling access in views](https://github.com/Narzerus/angular-permission/blob/development/docs/3-controlling-access-in-views.md)
+  - [Managing permissions](1-manging-permissions.md)
+  - [Managing roles](2-manging-roles.md)
+  - [Controlling access in views](3-controlling-access-in-views.md)
 - Usage with ui-router 
-  - [Installation](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/1-installation.md)
-  - [Usage in states](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md)
-  - [Emitted events](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/3-emitted-events.md)
-  - [Transition properties](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md)
+  - [Installation](ui-router/1-installation.md)
+  - [Usage in states](ui-router/2-usage-in-states.md)
+  - [Emitted events](ui-router/3-emitted-events.md)
+  - [Transition properties](ui-router/4-transition-properties.md)
 - Usage with ng-route
-  - [Installation](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/1-installation.md)
-  - [Usage in routes](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md)
-  - [Emitted events](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/3-emitted-events.md)
-  - [Transition properties](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/4-transition-properties.md)
+  - [Installation](ng-route/1-installation.md)
+  - [Usage in routes](ng-route/2-usage-in-routes.md)
+  - [Emitted events](ng-route/3-emitted-events.md)
+  - [Transition properties](ng-route/4-transition-properties.md)
 - Migration
-  - [2.3.x to 3.0.x](https://github.com/Narzerus/angular-permission/blob/development/docs/migration/2.3.x-3.0.x.md) 
+  - [2.3.x to 3.0.x](migration/2.3.x-3.0.x.md) 

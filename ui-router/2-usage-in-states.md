@@ -1,28 +1,33 @@
+Usage in ui-router states
+============================
+
 Before start
 ----------------------------
 
 Make sure you are familiar with:
-- [Installation guide for angular-route](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/1-installation.md) 
-- [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)  
+- [Installation guide for ui-router](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/1-installation.md)   
+- [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)   
 - [Manging roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md)   
 
 Overview
 ----------------------------
 
-1. [Introduction](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#introduction)
-2. [Property only and except](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#property-only-and-except)
-  1. [Single permission/role](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#single-permissionrole)
-  2. [Multiple permissions/roles](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#multiple-permissionsroles) 
-  3. [Dynamic access](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#dynamic-access)
-3. [Property redirectTo](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#property-redirectto)
-  1. [Single rule redirection](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#single-redirection-rule)
-  2. [Multiple rule redirection](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#multiple-redirection-rules)  
-  3. [Dynamic redirection rules](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#dynamic-redirection-rules)  
+1. [Introduction](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#introduction)
+2. [Property only and except](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#property-only-and-except)
+  1. [Single permission/role](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#single-permissionrole)
+  2. [Multiple permissions/roles](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#multiple-permissionsroles) 
+  3. [Dynamic access](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#dynamic-access)
+3. [Property redirectTo](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#property-redirectto)
+  1. [Single rule redirection](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#single-redirection-rule)
+  2. [Multiple rule redirection](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#multiple-redirection-rules)  
+  3. [Dynamic redirection rules](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#dynamic-redirection-rules)  
+4. [State access inheritance](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/2-usage-in-states.md#state-access-inheritance)
+
 
 Introduction
 ----------------------------
 
-Now you are ready to start working with controlling access to the states of your application. In order to restrict any state angular-permission rely on ng-route's `data` property, reserving key `permissions` allowing to define authorization configuration.
+Now you are ready to start working with controlling access to the states of your application. In order to restrict any state angular-permission rely on ui-router's `data` property, reserving key `permissions` allowing to define authorization configuration.
 
 Permissions object accepts following properties:
 
@@ -56,7 +61,7 @@ In simplest cases you allow users having single role permission to access the st
 
 ```javascript
 $stateProvider
-  .when('dashboard', {
+  .state('dashboard', {
     [...]
     data: {
       permissions: {
@@ -77,7 +82,7 @@ Often several permissions/roles are sufficient to allow/deny user to access the 
 
 ```javascript
 $stateProvider
-  .when('userManagement', {
+  .state('userManagement', {
     [...]
     data: {
       permissions: {
@@ -96,11 +101,11 @@ When `StateAuthorization` service will be called it would expect user to have ei
 
 You can find states that would require to verify access dynamically - often depending on parameters.     
 
-Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [TransitionProperties](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/4-transition-properties.md) object to check weather he is able to do that.
+Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [TransitionProperties](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md) object to check weather he is able to do that.
 
 ```javascript
-$routeProvider
-  .when('invoices/:id/:isEditable', {
+$stateProvider
+  .state('invoices/:id/:isEditable', {
     [...]
     data: {
       permissions: {
@@ -136,7 +141,7 @@ In case you want to redirect to some specific state when user is not authorized 
 
 ```javascript
 $stateProvider
-  .when('dashboard', {
+  .state('dashboard', {
     [...]
     data: {
       permissions: {
@@ -164,13 +169,13 @@ Redirection rules are represented by following values:
 
 
 > :fire: **Important**   
-> Remember to define _default_ property that will handle fallback redirect for not defined permissions. Otherwise errors will thrown from either Permission or ng-route library.
+> Remember to define _default_ property that will handle fallback redirect for not defined permissions. Otherwise errors will thrown from either Permission or UI-Router library.
 
 The simplest example of multiple redirection rules are redirection based on pairs role/permission and state. When user is not granted to access the state will be redirected to `agendaList` if missing `canReadAgenda` permission or to `dashboard` when missing `canEditAgenda`. Property `default` is reserved for cases when you want handle specific cases leaving default redirection. 
 
 ```javascript
 $stateProvider
-  .when('agenda', {
+  .state('agenda', {
     [...]
     data: {
       permissions: {
@@ -189,7 +194,7 @@ If you need more control over redirection parameters `Object` as a value can be 
 
 ```javascript
 $stateProvider
-  .when('agenda', {
+  .state('agenda', {
     [...]
     data: {
       permissions: {
@@ -219,7 +224,7 @@ To present usage `redirectTo` as `Object` with values as `Function` in a state d
 
 ```javascript
 $stateProvider
-  .when('agenda', {
+  .state('agenda', {
     [...]
     data: {
       permissions: {
@@ -245,14 +250,14 @@ $stateProvider
 
 ### Dynamic redirection rules
 
-Similarly to examples showing defining dynamic access to state redirection can also be defined based on any [TransitionProperties](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/4-transition-properties.md) allowing to heavily customize behaviour of the state redirection.
+Similarly to examples showing defining dynamic access to state redirection can also be defined based on any [TransitionProperties](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md) allowing to heavily customize behaviour of the state redirection.
 
 > :bulb: **Note**   
-> Remember to always return from function state name or object. Otherwise errors will thrown from either Permission or ng-route library.
+> Remember to always return from function state name or object. Otherwise errors will thrown from either Permission or ui-router library.
 
 ```javascript
 $stateProvider
-  .when('agenda/:isEditable', {
+  .state('agenda/:isEditable', {
     [...]
     data: {
       permissions: {
@@ -278,7 +283,7 @@ You may notice that when using functions inside state definition objects your mo
 
 ```javascript
 $stateProvider
-  .when('agenda/:isEditable', {
+  .state('agenda/:isEditable', {
     [...]
     data: {
       permissions: {
@@ -289,7 +294,36 @@ $stateProvider
   })
 ```
 
+State access inheritance
 ----------------------------
 
- **Next to read**: :point_right: [Emitted events](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/3-emitted-events.md) |
+Thanks to tree structure of ui-router states inside router all states permissions are inherited down the state tree. So there is no need to repeat yourself including the same permissions/roles in child states. They will be included in state authorization processes. Let's see how it works:
+
+```javascript
+$stateProvider
+  .state('agendas', {
+    url: '/agendas',
+    [...]
+    data: {
+      permissions: {
+        only: ['canReadAgenda', 'MODERATOR']
+      }
+    }
+  })
+  .state('agendas.edit', {
+    url: '/agendas/edit/:id',
+    [...]
+    data: {
+      permissions: {
+        only: ['canEditAgenda']
+      }
+    }
+  })
+```
+
+When user will try to edit one of agendas `StateAuthorization` service will check for required permissions building expression that concatenates parent permissions with `AND` operator. So service try resolve the following statement [`canReadAgenda` **OR** `MODERATOR`] **AND** [`canEditAgenda`] and if it's true will pass the user to the `agendas.edit` state.       
+
+----------------------------
+
+ **Next to read**: :point_right: [Emitted events](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/3-emitted-events.md) |
 | --- |
