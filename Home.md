@@ -1,10 +1,3 @@
-*Fully featured role and permission based access control for your angular applications*
-
-![Bower](https://img.shields.io/bower/v/angular-permission.svg?style=flat-square)
-![npm](https://img.shields.io/npm/v/angular-permission.svg?style=flat-square)
-![Travis](https://img.shields.io/travis/Narzerus/angular-permission.svg?style=flat-square)
-![Coveralls](https://img.shields.io/coveralls/Narzerus/angular-permission.svg?style=flat-square)
-
 Permission helps you gain control of your routes, by using simple concepts for you to decide who can access them.
 We've seen plenty of big fat tutorials on access control implementation, and they can be quite overwhelming or inconsistent. 
 So we bring you a elastic, powerful and yet straightforward solution, that allow you provide fine-grained 
