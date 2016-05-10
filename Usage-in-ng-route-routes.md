@@ -2,22 +2,22 @@ Before start
 ----------------------------
 
 Make sure you are familiar with:
-- [Installation guide for angular-route](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/1-installation.md) 
-- [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)  
-- [Manging roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md)   
+- [Installation guide for angular-route](Installation-guide-for-ng-route) 
+- [Managing permissions](Managing-permissions)
+- [Manging roles](Managing-roles) 
 
 Overview
 ----------------------------
 
-1. [Introduction](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#introduction)
-2. [Property only and except](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#property-only-and-except)
-  1. [Single permission/role](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#single-permissionrole)
-  2. [Multiple permissions/roles](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#multiple-permissionsroles) 
-  3. [Dynamic access](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#dynamic-access)
-3. [Property redirectTo](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#property-redirectto)
-  1. [Single rule redirection](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#single-redirection-rule)
-  2. [Multiple rule redirection](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#multiple-redirection-rules)  
-  3. [Dynamic redirection rules](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md#dynamic-redirection-rules)  
+1. [Introduction](#introduction)
+2. [Property only and except](#property-only-and-except)
+  1. [Single permission/role](#single-permissionrole)
+  2. [Multiple permissions/roles](#multiple-permissionsroles) 
+  3. [Dynamic access](#dynamic-access)
+3. [Property redirectTo](#property-redirectto)
+  1. [Single rule redirection](#single-redirection-rule)
+  2. [Multiple rule redirection](#multiple-redirection-rules)  
+  3. [Dynamic redirection rules](#dynamic-redirection-rules)  
 
 Introduction
 ----------------------------
@@ -96,7 +96,7 @@ When `StateAuthorization` service will be called it would expect user to have ei
 
 You can find states that would require to verify access dynamically - often depending on parameters.     
 
-Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [TransitionProperties](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/4-transition-properties.md) object to check weather he is able to do that.
+Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [TransitionProperties](TransitionProperties-object-in-angular-route) object to check weather he is able to do that.
 
 ```javascript
 $routeProvider
@@ -245,7 +245,7 @@ $stateProvider
 
 ### Dynamic redirection rules
 
-Similarly to examples showing defining dynamic access to state redirection can also be defined based on any [TransitionProperties](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/4-transition-properties.md) allowing to heavily customize behaviour of the state redirection.
+Similarly to examples showing defining dynamic access to state redirection can also be defined based on any [TransitionProperties](TransitionProperties-object-in-angular-route) allowing to heavily customize behaviour of the state redirection.
 
 > :bulb: **Note**   
 > Remember to always return from function state name or object. Otherwise errors will thrown from either Permission or ng-route library.
@@ -291,5 +291,5 @@ $stateProvider
 
 ----------------------------
 
- **Next to read**: :point_right: [Emitted events](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/3-emitted-events.md) |
+ **Next to read**: :point_right: [Emitted events](Emitted-events-in-angular-route) |
 | --- |

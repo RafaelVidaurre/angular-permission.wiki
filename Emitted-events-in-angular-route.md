@@ -2,18 +2,18 @@ Before start
 ----------------------------
 
 Make sure you are familiar with:
-- [Installation guide for angular-route](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/1-installation.md)
-- [Usage in angular-route routes](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md)
-- [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)   
-- [Manging roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md)   
+- [Installation guide for angular-route](Installation-guide-for-ng-route) 
+- [Usage in angular-route routes](Usage-in-ng-route-routes.md)
+- [Managing permissions](Managing-permissions)
+- [Manging roles](Managing-roles)  
 
 
 Overview
 ----------------------------
 
-1. [Event $stateChangePermissionStart](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md#statechangepermissionstart)
-2. [Event $stateChangePermissionAccepted](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md#statechangepermissionaccepted)
-3. [Event $stateChangePermissionDenied](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/4-transition-properties.md#statechangepermissiondenied-)
+1. [Event $stateChangePermissionStart](#statechangepermissionstart)
+2. [Event $stateChangePermissionAccepted](#statechangepermissionaccepted)
+3. [Event $stateChangePermissionDenied](#statechangepermissiondenied-)
 
 $routeChangePermissionStart
 ----------------------------
@@ -45,5 +45,5 @@ $rootScope.$on('$routeChangePermissionDenied', function(event, nextRoute) { ... 
 
 ----------------------------
 
-| **Next to read**: :point_right: [Transition properties](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/4-transition-properties.md) |
+| **Next to read**: :point_right: [Transition properties](TransitionProperties-object-in-angular-route) |
 | --- |
