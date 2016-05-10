@@ -12,4 +12,5 @@
   - [Usage in routes](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/2-usage-in-routes.md)
   - [Emitted events](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/3-emitted-events.md)
   - [Transition properties](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/4-transition-properties.md)
-
+- Migration
+  - [2.3.x to 3.0.x](https://github.com/Narzerus/angular-permission/blob/development/docs/migration/2.3.x-3.0.x.md) 
