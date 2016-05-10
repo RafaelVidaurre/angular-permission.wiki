@@ -31,4 +31,4 @@ RoleStore
   });
 ```
 
-Additionally the method defineManyRoles has been added, see the [documentation](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#multiple-roles) if it fits your project business needs.
+Additionally the method defineManyRoles has been added, see the [documentation](Managing-roles#multiple-roles) if it fits your project business needs.
