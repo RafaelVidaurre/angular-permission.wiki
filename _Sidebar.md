@@ -1,4 +1,4 @@
-![logo](http://i.imgsafe.org/2a60a8d.jpg)
+![logo](http://i.imgsafe.org/5f1b7b3.jpg)
 
 - Basics
   - [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)
