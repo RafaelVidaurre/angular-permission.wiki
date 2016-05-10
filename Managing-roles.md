@@ -2,17 +2,17 @@ Before start
 ----------------------------
 
 Make sure you are familiar with:
-- [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)   
+- [Managing permissions](Managing-permissions)   
 
 Overview
 ----------------------------
 
-1. [Introduction](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#before-start)
-2. [Defining roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#defining-roles)
-  1. [Individual roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#individual-roles)
-  2. [Multiple roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#multiple-roles)
-3. [Removing roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#removing-roles)
-4. [Getting all role definitions](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#getting-all-roles-definitions)
+1. [Introduction](#before-start)
+2. [Defining roles](#defining-roles)
+  1. [Individual roles](#individual-roles)
+  2. [Multiple roles](#multiple-roles)
+3. [Removing roles](#removing-roles)
+4. [Getting all role definitions](#getting-all-roles-definitions)
 
 Introduction
 ----------------------------
@@ -125,5 +125,5 @@ var roles = RoleStore.getStore();
 
 ----------------------------
 
-| **Next to read**: :point_right: [Controlling access in views](https://github.com/Narzerus/angular-permission/blob/development/docs/3-controlling-access-in-views.md) |
+| **Next to read**: :point_right: [Controlling access in views](Controlling-access-in-views) |
 | --- |
