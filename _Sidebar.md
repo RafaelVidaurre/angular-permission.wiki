@@ -1,3 +1,5 @@
+![logo](http://i.imgsafe.org/3da86b8.jpg)
+
 - Basics
   - [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)
   - [Managing roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md)
