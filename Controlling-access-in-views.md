@@ -2,16 +2,16 @@ Before start
 ----------------------------
 
 Make sure you are familiar with:
-- [Managing permissions](https://github.com/Narzerus/angular-permission/blob/development/docs/1-manging-permissions.md)
-- [Manging roles](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md)   
+- [Managing permissions](Managing-permissions)
+- [Manging roles](Managing-roles)   
 
 Overview
 ----------------------------
 
-1. [Permission directive](https://github.com/Narzerus/angular-permission/blob/development/docs/3-controlling-access-in-views.md#permission-directive)
-  1. [Basic usage](https://github.com/Narzerus/angular-permission/blob/development/docs/3-controlling-access-in-views.md#basic-usage)
-  1. [Custom behaviour](https://github.com/Narzerus/angular-permission/blob/development/docs/3-controlling-access-in-views.md#custom-behaviour)
-2. [Async calls for permissions in initial state](https://github.com/Narzerus/angular-permission/blob/development/docs/3-controlling-access-in-views.md#async-calls-for-permissions-in-initial-states)
+1. [Permission directive](#permission-directive)
+  1. [Basic usage](#basic-usage)
+  1. [Custom behaviour](#custom-behaviour)
+2. [Async calls for permissions in initial state](#async-calls-for-permissions-in-initial-states)
 
 Permission directive
 ----------------------------
@@ -134,8 +134,8 @@ And in app module:
 ```
 ----------------------------
 
-| **Next to read**: :point_right: [Installation guide for ui-router](https://github.com/Narzerus/angular-permission/blob/development/docs/ui-router/1-installation.md) |
+| **Next to read**: :point_right: [Installation guide for ui-router](Installation-guide-for-ui-router) |
 | --- |
 
-| **Next to read**: :point_right: [Installation guide for ng-route](https://github.com/Narzerus/angular-permission/blob/development/docs/ng-route/1-installation.md) |
+| **Next to read**: :point_right: [Installation guide for ng-route](Installation-guide-for-ng-route) |
 | --- |
