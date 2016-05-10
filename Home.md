@@ -1,6 +1,3 @@
-Permission
-============================
-
 *Fully featured role and permission based access control for your angular applications*
 
 ![Bower](https://img.shields.io/bower/v/angular-permission.svg?style=flat-square)
