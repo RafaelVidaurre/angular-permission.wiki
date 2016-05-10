@@ -1,5 +1,3 @@
-![angular-permission-banner](https://i.imgsafe.org/d6c48d4.png)
-
 Permission
 ============================
 
