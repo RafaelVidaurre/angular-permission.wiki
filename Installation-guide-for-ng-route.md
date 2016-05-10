@@ -1,6 +1,3 @@
-Installation guide for ng-route
-============================
-
 Before start
 ----------------------------
 

@@ -1,6 +1,3 @@
-TransitionProperties object in ui-router
-============================
-
 Before start
 ----------------------------
 

@@ -1,6 +1,3 @@
-Installation guide for ui-router
-============================
-
 Before start
 ----------------------------
 

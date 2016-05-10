@@ -1,18 +1,18 @@
 ![logo](http://i.imgsafe.org/5f1b7b3.jpg)
 
 - Basics
-  - [Managing permissions](1-manging-permissions.md)
-  - [Managing roles](2-manging-roles.md)
-  - [Controlling access in views](3-controlling-access-in-views.md)
+  - [Managing permissions](Managing-permissions.md)
+  - [Managing roles](Managing-roles.md)
+  - [Controlling access in views](Controlling-access-in-views.md)
 - Usage with ui-router 
-  - [Installation](ui-router/1-installation.md)
-  - [Usage in states](ui-router/2-usage-in-states.md)
-  - [Emitted events](ui-router/3-emitted-events.md)
-  - [Transition properties](ui-router/4-transition-properties.md)
+  - [Installation](Installation-guide-for-ui-router.md)
+  - [Usage in states](Usage-in-ui-router-states.md)
+  - [Emitted events](Emitted-events-in-ui-router.md)
+  - [Transition properties](TransitionProperties-object-in-ui-router.md)
 - Usage with ng-route
-  - [Installation](ng-route/1-installation.md)
-  - [Usage in routes](ng-route/2-usage-in-routes.md)
-  - [Emitted events](ng-route/3-emitted-events.md)
-  - [Transition properties](ng-route/4-transition-properties.md)
+  - [Installation](Installation-guide-for-ng-route.md)
+  - [Usage in routes](Usage-in-ng-route-routes.md)
+  - [Emitted events](Emitted-events-in-angular-route.md)
+  - [Transition properties](TransitionProperties-object-in-angular-route.md)
 - Migration
-  - [2.3.x to 3.0.x](migration/2.3.x-3.0.x.md) 
+  - [2.3.x to 3.0.x](Migration-guide-2.3.x-to-3.0.x.md) 

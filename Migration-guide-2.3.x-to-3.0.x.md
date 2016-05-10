@@ -1,6 +1,3 @@
-Migration guide 2.3.x to 3.0.x
-============================
-
 Below is written down minimal set of action that has be taken to migrate from 2.3.x version:
 
 ### Dependencies
@@ -35,4 +32,3 @@ RoleStore
 ```
 
 Additionally the method defineManyRoles has been added, see the [documentation](https://github.com/Narzerus/angular-permission/blob/development/docs/2-manging-roles.md#multiple-roles) if it fits your project business needs.
-

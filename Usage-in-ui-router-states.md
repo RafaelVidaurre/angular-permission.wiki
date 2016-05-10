@@ -1,6 +1,3 @@
-Usage in ui-router states
-============================
-
 Before start
 ----------------------------
 

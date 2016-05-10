@@ -1,6 +1,3 @@
-Controlling access in views
-============================
-
 Before start
 ----------------------------
 
