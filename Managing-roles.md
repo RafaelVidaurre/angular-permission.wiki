@@ -17,7 +17,7 @@ Overview
 Introduction
 ----------------------------
 By definition role is named set of abilities (permissions) by which specific group of users is identified. 
-So `USER` and `ANONYMOUS` are roles not permissions. We can represent our `USER` as group of permissions that identifies his like: `listArticles`, `editArticles` and other custom server/browser validated privileges.    
+So `USER` and `ANONYMOUS` are roles not permissions. We can represent our `USER` as group of permissions that identifies him like: `listArticles`, `editArticles` and other custom server/browser validated privileges.    
 
 > :bulb: **Note**   
 > It's a good convention to name roles with UPPER_CASE, so roles like `ACCOUNTANT` or `ADMIN` are easier to distinguish from permissions.
