@@ -227,10 +227,10 @@ $stateProvider
       permissions: {
         only: ['canReadAgenda','canEditAgenda'],
         redirectTo: {
-          canReadAgenda: function(transitionProperties){
+          canReadAgenda: function(rejectedPermission, transitionProperties){
             return 'dashboard';
           },
-          canEditAgenda: function(transitionProperties){
+          canEditAgenda: function(rejectedPermission, transitionProperties){
             return {
               state: 'dashboard',
               params: {
@@ -259,7 +259,7 @@ $stateProvider
     data: {
       permissions: {
         only: ['canReadAgenda','canEditAgenda'],
-        redirectTo: function(transitionProperties){
+        redirectTo: function(rejectedPermission, transitionProperties){
           if(transitionProperties.toParams.isEditable){
             return 'login';
           } else {
