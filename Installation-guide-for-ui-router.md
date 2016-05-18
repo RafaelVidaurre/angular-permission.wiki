@@ -25,6 +25,18 @@ angular.module('yourModule', [
 ]);
 ```
 
+When using modular import support (Webpack/Browserify/Rollup/CommonJS), angular-permission exports modules `permission`,`uiPermission` and `ngPermission` that can be imported directly into your code:
+
+```javascript
+import angular from 'angular';
+import uiRouter from 'angular-ui-router';
+import {permission, uiPermission} from 'angular-permission';
+
+angular.module('app', [uiRouter, permission, uiPermission]);
+
+...
+```
+
 > :fire: **Important**   
 > Angular permission is using ui-router state decoration to be able to inherit permissions/roles from parent states. So make sure that `permission` and `permission.ui` modules are included just after ui-router as in example above to ensure execution order form angular dependency injection mechanism.
 
