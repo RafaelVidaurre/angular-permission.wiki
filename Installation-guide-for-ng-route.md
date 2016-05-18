@@ -23,17 +23,7 @@ angular.module('yourModule', [
 ]);
 ```
 
-When using modular import support (Webpack/Browserify/Rollup/CommonJS), angular-permission exports modules `permission`,`uiPermission` and `ngPermission` that can be imported directly into your code:
-
-```javascript
-import angular from 'angular';
-import uiRouter from 'angular-ui-router';
-import {permission, uiPermission} from 'angular-permission';
-
-angular.module('app', [uiRouter, permission, uiPermission]);
-
-...
-```When using modular import support (Webpack/Browserify/Rollup/CommonJS), angular-permission exports modules `permission`,`uiPermission` and `ngPermission` that can be imported directly in your code:
+When using modular import support (Webpack/Browserify/Rollup/CommonJS), angular-permission exports modules `permission`,`uiPermission` and `ngPermission` that can be imported directly in your code:
 
 ```javascript
 import angular from 'angular';
