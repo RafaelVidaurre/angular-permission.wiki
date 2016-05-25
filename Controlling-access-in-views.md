@@ -106,19 +106,17 @@ And then passed in view to permission attributes:
 Async calls for permissions in initial states
 ----------------------------
 
-When using async calls to fetch permissions in initial states make sure that modules (or app) are waiting for permissions to be resolved before running them. To ensure that you should create global variable e.g. `appReady` that will disable rendering of top level ui-view that is responsible for triggering start of your router.  
+When using async calls to fetch permissions in initial states make sure that modules (or app) are waiting for permissions to be resolved before running them. To ensure that you should use [defferIntercept](http://angular-ui.github.io/ui-router/site/#/api/ui.router.router.$urlRouterProvider) to create delayed router start.  
    
-```html
-[index.html]
-<div ui-view="root" ng-if="appReady"><div>
-```
-
-And in app module: 
-
 ```js
- var app = ng.module('app', ['permission']);
+ var app = ng.module('app', ['ui.router', 'permission', 'permission.ui']);
  
- app.run(function($rootScope){
+ app
+  .config(function ($stateProvider, $urlRouterProvider) {
+    // Prevent router from automatic state resolving
+    $urlRouterProvider.deferIntercept();
+  })
+  .run(function($urlRouter, $http){
     // Example ajax call
     $http
       .get('/permissions')
@@ -127,10 +125,13 @@ And in app module:
         // or even set up whole session
       })
       .then(function(permissions){
-        // Kick-off router and start the application
-        $rootScope.appReady = true;
-      })
- })
+        // Once permissions are set-up 
+        // kick-off router and start the application rendering
+        $urlRouter.sync();
+        // Also enable router to listen to url changes
+        $urlRouter.listen();
+      });
+ });
 ```
 ----------------------------
 
