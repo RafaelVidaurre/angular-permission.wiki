@@ -47,6 +47,9 @@ Or set of permissions separated by 'coma':
 </div>
 ```
 
+> :fire: **Important**   
+> Do not use permission directive **outside** `ui-view`/`ng-view`, as they are only html elements, that content respond to router state/route changes.
+
 ### Custom behaviour
 
 By default permission directive is manipulating classes DOM elements by adding or removing `ng-hide` class using `hideElement` and `showElement` behaviour strategies. But permission module exposes additional strategies or even custom function allowing to customize the way elements are being rendered or decorated.
@@ -126,7 +129,7 @@ When using async calls to fetch permissions in initial states make sure that mod
         // Use RoleStore and PermissionStore to define permissions and roles 
         // or even set up whole session
       })
-      .then(function(permissions){
+      .then(function(){
         // Once permissions are set-up 
         // kick-off router and start the application rendering
         $urlRouter.sync();
