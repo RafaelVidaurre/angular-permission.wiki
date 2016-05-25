@@ -112,7 +112,9 @@ When using async calls to fetch permissions in initial states make sure that mod
  var app = ng.module('app', ['ui.router', 'permission', 'permission.ui']);
  
  app
-  .config(function ($stateProvider, $urlRouterProvider) {
+  .config(function ($urlRouterProvider) {
+    [...]
+
     // Prevent router from automatic state resolving
     $urlRouterProvider.deferIntercept();
   })
