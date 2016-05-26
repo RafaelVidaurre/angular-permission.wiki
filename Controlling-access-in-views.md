@@ -109,7 +109,7 @@ And then passed in view to permission attributes:
 Async calls for permissions in initial states
 ----------------------------
 
-When using async calls to fetch permissions in initial states make sure that modules (or app) are waiting for permissions to be resolved before running them. To ensure that you should use [defferIntercept](http://angular-ui.github.io/ui-router/site/#/api/ui.router.router.$urlRouterProvider) to create delayed router start.  
+When using async calls to fetch permissions in initial states make sure that modules (or app) are waiting for permissions to be resolved before running them. To ensure that you should use [deferIntercept](http://angular-ui.github.io/ui-router/site/#/api/ui.router.router.$urlRouterProvider) to create delayed router start.  
    
 ```js
  var app = ng.module('app', ['ui.router', 'permission', 'permission.ui']);
