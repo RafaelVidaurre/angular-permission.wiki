@@ -54,7 +54,7 @@ Or set of permissions separated by 'coma':
 
 By default permission directive is manipulating classes DOM elements by adding or removing `ng-hide` class using `hideElement` and `showElement` behaviour strategies. But permission module exposes additional strategies or even custom function allowing to customize the way elements are being rendered or decorated.
   
-Built in behaviours are stored in `PermissionStrategies` constant containing: 
+Built in behaviours are stored in `PermissionStrategies` value containing: 
 
 | Value            | Behaviour                                 | 
 | :--------------- | :---------------------------------------- |
