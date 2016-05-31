@@ -94,12 +94,12 @@ PermissionStore
 
 ### Multiple permissions
 
-To define multiple permissions that share same validation method method `definePermission` can be used. The only 
-difference form `definePermission` is that it accepts `Array` of permission names instead of single one. 
+To define multiple permissions that share same validation method method `defineManyPermissions` can be used. The only 
+difference from `definePermission` is that it accepts `Array` of permission names instead of single one. 
 
 ```javascript
   [...]
-  .definePermission('permissionNamesArray', function (permissionName, transitionProperties) {
+  .defineManyPermissions('permissionNamesArray', function (permissionName, transitionProperties) {
         [...]
       });
   });
@@ -119,7 +119,7 @@ PermissionStore.defineManyPermissions(permissions, function (permissionName) {
 Removing permissions
 ----------------------------
 
-You can easily **all** permissions form the `PermissionStore` (e.g. after user logged out or switched profile) by calling:  
+You can easily remove **all** permissions form the `PermissionStore` (e.g. after user logged out or switched profile) by calling:  
 
 ```javascript
 PermissionStore.clearStore();
