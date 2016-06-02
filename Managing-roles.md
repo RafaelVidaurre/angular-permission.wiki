@@ -42,7 +42,7 @@ RoleStore
   });
 ```
 
-The main deference is that Role definition accepts either array of permissions names that identify role or validation function used similarly like in permissions.
+The main difference is that Role definition accepts either array of permissions names that identify role or validation function used similarly like in permissions.
 
 > :bulb: **Note**   
 > When defining role with array of permission names, make sure that your permissions will be defined via `PermissionStore` method `definePermission`. If not on first state or route check `Authorisation` service will call for their validity, and if they won't be present it might reject authorization, as an effect of not having role.
