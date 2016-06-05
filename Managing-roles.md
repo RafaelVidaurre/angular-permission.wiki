@@ -88,9 +88,7 @@ Service `RoleStore` allows you define multiple roles with `defineManyRoles` meth
 RoleStore    
   // Or use your own function/service to validate role
   .defineManyRoles({
-    'AUTHORIZED': function () {        
-      return Session.checkSession();
-    },
+    'AUTHORIZED': function () { return Session.checkSession(); },
     'USER': ['canReadInvoices']
     'ADMIN': ['canReadInvoices','canEditInvoices','canUploadImages']
   });
