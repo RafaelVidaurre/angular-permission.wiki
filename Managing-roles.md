@@ -84,14 +84,14 @@ RoleStore
 
 Service `RoleStore` allows you define multiple roles with `defineManyRoles` method. This method accepts `Object` containing keys as a role names and corresponding validators as values. 
 
-```
+```javascript
 RoleStore    
   // Or use your own function/service to validate role
   .defineManyRoles({
     'AUTHORIZED': function () {        
       return Session.checkSession();
-    }),
-    `USER`: ['canReadInvoices']
+    },
+    'USER': ['canReadInvoices']
     'ADMIN': ['canReadInvoices','canEditInvoices','canUploadImages']
   });
 ```
