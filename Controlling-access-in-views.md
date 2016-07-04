@@ -22,8 +22,9 @@ Permission directive accepts several attributes:
 
 | Attribute                    | Value              | Description                                                     | 
 | :--------------------------- | :----------------- | :-------------------------------------------------------------- |
-| `permission-only`            | [`String`\|`Array`] | Single or multiple roles/permissions allowed to access content |
-| `permission-except`          | [`String`\|`Array`] | Single or multiple roles/permissions denied to access content  |
+| `permission-sref`            | [`String`]         | Reference to other state name permissions (ui-router only)      |
+| `permission-only`            | [`String`\|`Array`]| Single or multiple roles/permissions allowed to access content  |
+| `permission-except`          | [`String`\|`Array`]| Single or multiple roles/permissions denied to access content   |
 | `permission-on-authorized`   | [`Function`]       | Custom function invoked when authorized                         |
 | `permission-on-unauthorized` | [`Function`]       | Custom function invoked when unauthorized                       |
 
@@ -50,6 +51,14 @@ Or set of permissions separated by 'coma':
 > :fire: **Important**   
 > Do not use permission directive **outside** `ui-view`/`ng-view`, as they are only html elements, that content respond to router state/route changes.
 
+Alternatively, combined together with `ui-router`, you can reference other state names in order to provide view limitaions instead of using `permission-only` and `permission-except` properties:
+
+```html
+<div permission permission-sref="'app.adminPanel'">
+  <span>You must be 'ADMIN' see admin panel!</span>  
+</div>
+```
+ 
 ### Custom behaviour
 
 By default permission directive is manipulating classes DOM elements by adding or removing `ng-hide` class using `hideElement` and `showElement` behaviour strategies. But permission module exposes additional strategies or even custom function allowing to customize the way elements are being rendered or decorated.
