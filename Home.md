@@ -18,7 +18,7 @@ role and permission based access control for your application users.
 bower install angular-permission --save
 ```
 
-#### <img src="http://jbeckwith.com/images/2012/09/node_128.png" width="32" height="32">&nbsp;npm
+#### <img src="http://icons.stephenmorley.org/images/npm@2x.png" width="32" height="32">&nbsp;npm
 
 ```
 npm install angular-permission --save
