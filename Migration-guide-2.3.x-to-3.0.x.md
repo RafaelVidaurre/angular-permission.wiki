@@ -31,4 +31,4 @@ RoleStore
   });
 ```
 
-Additionally the method defineManyRoles has been added, see the [documentation](Managing-roles#multiple-roles) if it fits your project business needs.
+Additionally the method defineManyRoles has been added, see the [documentation](Managing-roles#multiple-roles) if it fits your project business needs..
