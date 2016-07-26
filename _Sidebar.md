@@ -26,4 +26,4 @@ Usage with ng-route
 Migration
 ----------------------------
 
-- [2.3.x to 3.0.x](Migration-guide-2.3.x-to-3.0.x) 
+- [2.3.x to 3.0.x](Migration-guide-2.3.x-to-3.0.x) .
