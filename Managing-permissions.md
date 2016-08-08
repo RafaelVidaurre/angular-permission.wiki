@@ -142,5 +142,5 @@ var permissions = PermissionStore.getStore();
 
 ----------------------------
 
-| **Next to read**: :point_right: [Manging roles](Managing-roles) |
+| **Next to read**: :point_right: [Managing roles](Managing-roles) |
 | --- |
