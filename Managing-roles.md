@@ -27,15 +27,15 @@ Defining roles
 
 ### Individual roles
 
-Similarly to permissions we are gonna use here `RoleStore` that exposes `defineRole` allowing to define custom roles used by users in your application. 
+Similarly to permissions we are gonna use here `PermRoleStore` that exposes `defineRole` allowing to define custom roles used by users in your application. 
 
 ```javascript
 [...]
 
-RoleStore
+PermRoleStore
   .defineRole('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
   
-RoleStore
+PermRoleStore
   .defineRole('ROLE_NAME', function (roleName, transitionProperties) {
         [...]
       });
@@ -45,7 +45,7 @@ RoleStore
 The main difference is that Role definition accepts either array of permissions names that identify role or validation function used similarly like in permissions.
 
 > :bulb: **Note**   
-> When defining role with array of permission names, make sure that your permissions will be defined via `PermissionStore` method `definePermission`. If not on first state or route check `Authorisation` service will call for their validity, and if they won't be present it might reject authorization, as an effect of not having role.
+> When defining role with array of permission names, make sure that your permissions will be defined via `PermPermissionStore` method `definePermission`. If not on first state or route check `PermAuthorisation` service will call for their validity, and if they won't be present it might reject authorization, as an effect of not having role.
 
 Validation function accepts two parameters that can be used to implement more complex validation logic.
 
@@ -68,12 +68,12 @@ It also have to return one of values to properly represent results:
 Usage of `defineRole` is very similar to `definePermission`:
 
 ```javascript
-RoleStore
+PermRoleStore
   // Permission array validated role
   // Library will internally validate if 'listEvents' and 'editEvents' permissions are valid when checking if role is valid   
   .defineRole('ADMIN', ['listEvents', 'editEvents']);  
   
-RoleStore    
+PermRoleStore    
   // Or use your own function/service to validate role
   .defineRole('USER', function () {        
     return Session.checkSession();
@@ -82,10 +82,10 @@ RoleStore
 
 ### Multiple roles
 
-Service `RoleStore` allows you define multiple roles with `defineManyRoles` method. This method accepts `Object` containing keys as a role names and corresponding validators as values. 
+Service `PermRoleStore` allows you define multiple roles with `defineManyRoles` method. This method accepts `Object` containing keys as a role names and corresponding validators as values. 
 
 ```javascript
-RoleStore    
+PermRoleStore    
   // Or use your own function/service to validate role
   .defineManyRoles({
     'AUTHORIZED': function () { return Session.checkSession(); },
@@ -103,22 +103,28 @@ Removing roles
 To remove **all** roles use `clearStore` method:  
 
 ```javascript
-RoleStore.clearStore();
+PermRoleStore.clearStore();
 ```
 
 Alternatively you can use `removeRoleDefinition` to delete defined role manually:
 
 ```javascript
-RoleStore.removeRoleDefinition('USER');
+PermRoleStore.removeRoleDefinition('USER');
 ```
 
 Getting all roles definitions
 ----------------------------
 
-To get all roles form `RoleStore` use method `getStore`:
+To get specific permission use method `getPermissionDefinition`:
 
 ```javascript
-var roles = RoleStore.getStore();
+var permissions = PermRoleStore.getRoleDefinition('roleName');
+```
+
+And to get all roles form `PermRoleStore` use method `getStore`:
+
+```javascript
+var roles = PermRoleStore.getStore();
 ```
 
 ----------------------------

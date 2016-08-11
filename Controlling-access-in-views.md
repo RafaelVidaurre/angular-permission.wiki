@@ -51,7 +51,7 @@ Or set of permissions separated by 'coma':
 > :fire: **Important**   
 > Do not use permission directive **outside** `ui-view`/`ng-view`, as they are only html elements, that content respond to router state/route changes.
 
-Alternatively, combined together with `ui-router`, you can reference other state names in order to provide view limitaions instead of using `permission-only` and `permission-except` properties:
+Alternatively, combined together with `ui-router`, you can reference other state names in order to provide view limitations instead of using `permission-only` and `permission-except` properties:
 
 ```html
 <div permission permission-sref="'app.adminPanel'">

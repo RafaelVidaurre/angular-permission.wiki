@@ -31,12 +31,12 @@ session belongs to them. To do that library exposes special container `Permissio
 
 ### Individual permissions
 
-To define permissions individually `PermissionStore` exposes method `definePermission` that generic usage is shown below: 
+To define permissions individually `PermPermissionStore` exposes method `definePermission` that generic usage is shown below: 
 
 ```javascript
 [...]
 
-PermissionStore
+PermPermissionStore
   .definePermission('permissionName', function (permissionName, transitionProperties) {
         [...]
       });
@@ -76,13 +76,13 @@ angular
 ```
 
 In the example above permission `seeDashboard` is always valid as it always returns true. So as long it's not removed from 
-the `PermissionStore` will always allow user to pass authorization.   
+the `PermPermissionStore` will always allow user to pass authorization.   
 
 Sometimes you will need to call some a back-end api or do some other asynchronous task to check if permission is still 
 valid. For that you can use promises and simply return them from validation function:
 
 ```javascript
-PermissionStore
+PermPermissionStore
   // Define user permission calling back-end
   .definePermission('hasValidSession', function () {
     // Let's assume that User service calls backend API via $http and return promise:
@@ -111,7 +111,7 @@ check if permission is valid. An example implementation of that showing with lit
 ```javascript
 var permissions = ['listMeeting', 'seeMeeting', 'editMeeting', 'deleteMeeting']
 
-PermissionStore.defineManyPermissions(permissions, function (permissionName) {
+PermPermissionStore.defineManyPermissions(permissions, function (permissionName) {
   return _.contains(permissions, permissionName);
 });
 ```
@@ -119,25 +119,31 @@ PermissionStore.defineManyPermissions(permissions, function (permissionName) {
 Removing permissions
 ----------------------------
 
-You can easily remove **all** permissions form the `PermissionStore` (e.g. after user logged out or switched profile) by calling:  
+You can easily remove **all** permissions form the `PermPermissionStore` (e.g. after user logged out or switched profile) by calling:  
 
 ```javascript
-PermissionStore.clearStore();
+PermPermissionStore.clearStore();
 ```
 
 Alternatively you can use `removePermissionDefinition` to delete defined permissions manually:
 
 ```javascript
-PermissionStore.removePermissionDefinition('user');
+PermPermissionStore.removePermissionDefinition('user');
 ```
 
-Getting all permission definitions
+Retrieving permission definitions
 ----------------------------
 
-To get all user permissions use method `getStore`:
+To get specific permission use method `getPermissionDefinition`:
 
 ```javascript
-var permissions = PermissionStore.getStore();
+var permissions = PermPermissionStore.getPermissionDefinition('permissionName');
+```
+
+And to get all user permissions use method `getStore`:
+
+```javascript
+var permissions = PermPermissionStore.getStore();
 ```
 
 ----------------------------

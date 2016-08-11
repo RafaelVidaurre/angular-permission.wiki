@@ -66,7 +66,7 @@ $stateProvider
   });
 ```
 
-In given case when user is trying to access `dashboard` state `StateAuthorization` service is called checking if `isAuthorized` permission is valid looking through PermissionStore and RoleStore for it's definition: 
+In given case when user is trying to access `dashboard` state `PermStateAuthorization` service is called checking if `isAuthorized` permission is valid looking through PermPermissionStore and PermRoleStore for it's definition: 
   - if permission definition is not found it stops transition
   - if permission definition is found but `validationFunction` returns false or rejected promise it stops transition
   - if permission definition is found and `validationFunction` returns true or resolved promise, meaning that user is authorized to access the state transition proceeds to the state
@@ -87,16 +87,16 @@ $stateProvider
   });
 ```
 
-When `StateAuthorization` service will be called it would expect user to have either `ADMIN` or `MODERATOR` roles to pass him to `userManagement` state.
+When `PermStateAuthorization` service will be called it would expect user to have either `ADMIN` or `MODERATOR` roles to pass him to `userManagement` state.
 
 > :bulb: **Note**   
-> Between values in array operator **OR** is used to create alternative. If you need **AND** operator between permissions  define additional `Role` containing set of those. 
+> Between values in array operator **OR** is used to create alternative. If you need **AND** operator between permissions define additional `PermRole` containing set of those. 
  
 #### Dynamic access
 
 You can find states that would require to verify access dynamically - often depending on parameters.     
 
-Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [TransitionProperties](TransitionProperties-object-in-angular-route) object to check weather he is able to do that.
+Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [PermTransitionProperties](TransitionProperties-object-in-angular-route) object to check weather he is able to do that.
 
 ```javascript
 $routeProvider
@@ -125,7 +125,7 @@ Property redirectTo
 ----------------------------
 
 Property redirectTo:
-  - instructs `StateAuthorization` service how to handle unauthorized access
+  - instructs `PermStateAuthorization` service how to handle unauthorized access
   - when used as `String` defines single redirection rule
   - when used as `Objects` defines multiple redirection rules
   - when used as `Function` defines dynamic redirection rule(s)
@@ -164,7 +164,7 @@ Redirection rules are represented by following values:
 
 
 > :fire: **Important**   
-> Remember to define _default_ property that will handle fallback redirect for not defined permissions. Otherwise errors will thrown from either Permission or ng-route library.
+> Remember to define _default_ property that will handle fallback redirect for not defined permissions. Otherwise errors will thrown from either angular-permission or ng-route library.
 
 The simplest example of multiple redirection rules are redirection based on pairs role/permission and state. When user is not granted to access the state will be redirected to `agendaList` if missing `canReadAgenda` permission or to `dashboard` when missing `canEditAgenda`. Property `default` is reserved for cases when you want handle specific cases leaving default redirection. 
 
@@ -245,10 +245,10 @@ $stateProvider
 
 ### Dynamic redirection rules
 
-Similarly to examples showing defining dynamic access to state redirection can also be defined based on any [TransitionProperties](TransitionProperties-object-in-angular-route) allowing to heavily customize behaviour of the state redirection.
+Similarly to examples showing defining dynamic access to state redirection can also be defined based on any [PermTransitionProperties](TransitionProperties-object-in-angular-route) allowing to heavily customize behaviour of the state redirection.
 
 > :bulb: **Note**   
-> Remember to always return from function state name or object. Otherwise errors will thrown from either Permission or ng-route library.
+> Remember to always return from function state name or object. Otherwise errors will thrown from either angular-permission or ng-route library.
 
 ```javascript
 $stateProvider
