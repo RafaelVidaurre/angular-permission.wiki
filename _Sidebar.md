@@ -18,6 +18,11 @@ Usage with ui-router
 Usage with ng-route
 ----------------------------
 
+- [Installation](Installation-guide-for-ng-route)
+- [Usage in routes](Usage-in-ng-route-routes)
+- [Emitted events](Emitted-events-in-angular-route)
+- [Transition properties](TransitionProperties-object-in-angular-route)
+
 Migration
 ----------------------------
 
