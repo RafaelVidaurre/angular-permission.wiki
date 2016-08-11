@@ -4,7 +4,7 @@ Below is written down minimal set of action that has be taken to migrate from 3.
 
 All services are form now prefixed with `Perm` and usage of it should be updated accordingly:
 
-`permission`:
+**permission**:
 
 ```javascript
 Authorization -> PermAuthorization
@@ -22,14 +22,14 @@ TransitionEvents -> PermTransitionEvents
 TransitionProperties -> PermTransitionProperties
 ```
 
-`permission-ng`: 
+**permission-ng**: 
 
 ```javascript
 TransitionEvents -> PermTransitionEvents
 TransitionProperties -> PermTransitionProperties
 ```
 
-`permission-ui`: 
+**permission-ui**: 
 
 ```javascript
 StateAuthorization -> PermStateAuthorization
