@@ -115,10 +115,10 @@ PermRoleStore.removeRoleDefinition('USER');
 Getting all roles definitions
 ----------------------------
 
-To get specific permission use method `getPermissionDefinition`:
+To get specific role use method `getPermissionDefinition`:
 
 ```javascript
-var permissions = PermRoleStore.getRoleDefinition('roleName');
+var role = PermRoleStore.getRoleDefinition('roleName');
 ```
 
 And to get all roles form `PermRoleStore` use method `getStore`:
