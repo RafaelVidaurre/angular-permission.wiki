@@ -6,7 +6,7 @@ Overview
   1. [Individual permissions](#individual-permissions)
   2. [Multiple permissions](#multiple-permissions)
 3. [Removing permissions](#removing-permissions)
-4. [Getting all permission definitions](#getting-all-permission-definitions)
+4. [Retrieving permission definitions](#retrieving-permission-definitions)
 
 Introduction
 ----------------------------
