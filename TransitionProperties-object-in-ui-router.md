@@ -5,7 +5,7 @@ Make sure you are familiar with:
 - [Installation guide for ui-router](Installation-guide-for-ui-router)
 - [Usage in ui-router states](Usage-in-ui-router-states)
 - [Managing permissions](Managing-permissions)
-- [Manging roles](Managing-roles)  
+- [Managing roles](Managing-roles)  
 
 Overview
 ----------------------------
