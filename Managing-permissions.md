@@ -23,7 +23,7 @@ are meaningful and easy to understand for other programmes. Notice that they are
  
 Defining permissions
 ----------------------------
-So, how do you tell Permission what does 'readDocuments' or 'listSongs' or mean and how to know if the current user belongs
+So, how do you tell Permission what does 'readDocuments' or 'listSongs' mean and how to know if the current user belongs
 to those definitions?
 
 Well, Permission allows you to set different 'permissions' definitions along with the logic that determines if the current 
