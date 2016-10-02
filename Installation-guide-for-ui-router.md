@@ -3,7 +3,7 @@ Before start
 
 Make sure you are familiar with:
 - [Managing permissions](Managing-permissions)
-- [Manging roles](Managing-roles) 
+- [Managing roles](Managing-roles) 
 
 Overview
 ----------------------------
