@@ -27,7 +27,7 @@ So, how do you tell Permission what does 'readDocuments' or 'listSongs' mean and
 to those definitions?
 
 Well, Permission allows you to set different 'permissions' definitions along with the logic that determines if the current 
-session belongs to them. To do that library exposes special container `PermissionStore` that allows you to manipulate them freely.
+session belongs to them. To do that library exposes special container `PermPermissionStore` that allows you to manipulate them freely.
 
 ### Individual permissions
 
@@ -67,8 +67,8 @@ not corresponds to any server-related permissions. We can do that inside our top
 ```javascript
 angular
   .module('app', ['permission'])
-  .run(function (PermissionStore) {
-    PermissionStore
+  .run(function (PermPermissionStore) {
+    PermPermissionStore
       .definePermission('seeDashboard', function () {
         return true;
       });
