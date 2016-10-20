@@ -37,15 +37,15 @@ To define permissions individually `PermPermissionStore` exposes method `defineP
 [...]
 
 PermPermissionStore
-  .definePermission('permissionName', function (permissionName, transitionProperties) {
+  .definePermission('permissionName', /*@ngInject*/ function (permissionName, transitionProperties) {
         [...]
       });
   });
 ```
 
-Validation function accepts two parameters that can be used to implement more complex validation logic.
+Validation function are injected with any angular services. There are 2 local injectables available that can be used to implement more complex validation logic.
 
-| Parameter              | Description                                                               | 
+| Injectable Local       | Description                                                               | 
 | :--------------------- | :------------------------------------------------------------------------ |
 | `permissionName`       | String representing name of checked permission                            |
 | `transitionProperties` | TransitionProperties object storing properties of transited states/routes |
@@ -84,8 +84,8 @@ valid. For that you can use promises and simply return them from validation func
 ```javascript
 PermPermissionStore
   // Define user permission calling back-end
-  .definePermission('hasValidSession', function () {
-    // Let's assume that User service calls backend API via $http and return promise:
+  .definePermission('hasValidSession', /*@ngInject*/function (Session) {
+    // Let's assume that Session service calls backend API via $http and return promise:
     // -- $q.resolve() means that session is active 
     // -- $q.reject() means that session expired
     return Session.checkSession();
@@ -99,7 +99,7 @@ difference from `definePermission` is that it accepts `Array` of permission name
 
 ```javascript
   [...]
-  .defineManyPermissions('permissionNamesArray', function (permissionName, transitionProperties) {
+  .defineManyPermissions('permissionNamesArray', /*@ngInject*/ function (permissionName, transitionProperties) {
         [...]
       });
   });
@@ -111,7 +111,7 @@ check if permission is valid. An example implementation of that showing with lit
 ```javascript
 var permissions = ['listMeeting', 'seeMeeting', 'editMeeting', 'deleteMeeting']
 
-PermPermissionStore.defineManyPermissions(permissions, function (permissionName) {
+PermPermissionStore.defineManyPermissions(permissions, /*@ngInject*/ function (permissionName) {
   return _.contains(permissions, permissionName);
 });
 ```
