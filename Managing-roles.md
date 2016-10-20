@@ -36,7 +36,7 @@ PermRoleStore
   .defineRole('ROLE_NAME', ['permissionNameA', 'permissionNameB', 'permissionNameC', ...])
   
 PermRoleStore
-  .defineRole('ROLE_NAME', function (roleName, transitionProperties) {
+  .defineRole('ROLE_NAME', /*@ngInject*/ function (roleName, transitionProperties) {
         [...]
       });
   });
@@ -47,7 +47,7 @@ The main difference is that Role definition accepts either array of permissions 
 > :bulb: **Note**   
 > When defining role with array of permission names, make sure that your permissions will be defined via `PermPermissionStore` method `definePermission`. If not on first state or route check `PermAuthorisation` service will call for their validity, and if they won't be present it might reject authorization, as an effect of not having role.
 
-Validation function accepts two parameters that can be used to implement more complex validation logic.
+Validation function are injected with any angular services. There are 2 local injectables available that can be used to implement more complex validation logic.
 
 | Parameter              | Description                                                               | 
 | :--------------------- | :------------------------------------------------------------------------ |
@@ -75,7 +75,7 @@ PermRoleStore
   
 PermRoleStore    
   // Or use your own function/service to validate role
-  .defineRole('USER', function () {        
+  .defineRole('USER', /*@ngInject*/ function (Session) {        
     return Session.checkSession();
   });
 ```
@@ -88,7 +88,7 @@ Service `PermRoleStore` allows you define multiple roles with `defineManyRoles` 
 PermRoleStore    
   // Or use your own function/service to validate role
   .defineManyRoles({
-    'AUTHORIZED': function () { return Session.checkSession(); },
+    'AUTHORIZED': /* @ngInject*/ function (Session) { return Session.checkSession(); },
     'USER': ['canReadInvoices']
     'ADMIN': ['canReadInvoices','canEditInvoices','canUploadImages']
   });
