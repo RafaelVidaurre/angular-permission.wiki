@@ -16,7 +16,7 @@ PermTransitionProperties object is angular `Value` structure that if used with u
 | :------------ | :----------------------------- |
 | `toState`     | Target state definition object |
 | `toParams`    | Target state parameters object |
-| `formState`   | Source state definition object |
+| `fromState`   | Source state definition object |
 | `fromParams`  | Source state parameters object | 
 | `options`     | Transition options             | 
 
