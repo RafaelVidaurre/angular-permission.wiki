@@ -11,8 +11,8 @@ Overview
 Introduction
 ----------------------------
 
-Let's start with little explanation **what** permission is. Permission is the most atomic **ability** that user can have 
-in you application. So you can think about permission as a smallest action that user can do inside your site. 
+Let's start with little explanation **what** permission is. Permission is the most atomic **ability** that a user can have 
+in your application. So you can think about permission as a smallest action that user can do inside your site. 
 
 But do `user` or `anonymous` can be a permission? Technically yes, but from business point of view you should treat them 
 as Roles that are more complex objects that can store more complex logic. 
