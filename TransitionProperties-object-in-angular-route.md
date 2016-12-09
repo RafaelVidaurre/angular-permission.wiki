@@ -3,7 +3,7 @@ Before start
 
 Make sure you are familiar with:
 - [Installation guide for angular-route](Installation-guide-for-ng-route) 
-- [Usage in angular-route routes](Usage-in-ng-route-routes.md)
+- [Usage in angular-route routes](Usage-in-ng-route-routes)
 - [Managing permissions](Managing-permissions)
 - [Manging roles](Managing-roles)  
 

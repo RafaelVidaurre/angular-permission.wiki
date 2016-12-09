@@ -6,15 +6,15 @@ Overview
   1. [Individual permissions](#individual-permissions)
   2. [Multiple permissions](#multiple-permissions)
 3. [Removing permissions](#removing-permissions)
-4. [Getting all permission definitions](#getting-all-permission-definitions)
+4. [Retrieving permission definitions](#retrieving-permission-definitions)
 
 Introduction
 ----------------------------
 
-Let's start with little explanation **what** permission is. Permission is the most atomic **ability** that user can have 
-in you application. So you can think about permission as a smallest action that user can do inside your site. 
+Let's start with little explanation **what** permission is. Permission is the most atomic **ability** that a user can have 
+in your application. So you can think about permission as a smallest action that user can do inside your site. 
 
-But do `user` or `anonymous` can be a permission? Technically yes, but from business point of view you should treat them 
+But can `user` or `anonymous` be a permission? Technically yes, but from business point of view you should treat them 
 as Roles that are more complex objects that can store more complex logic. 
 
 > :bulb: **Note**   
@@ -23,11 +23,11 @@ are meaningful and easy to understand for other programmes. Notice that they are
  
 Defining permissions
 ----------------------------
-So, how do you tell Permission what does 'readDocuments' or 'listSongs' or mean and how to know if the current user belongs
+So, how do you tell Permission what does 'readDocuments' or 'listSongs' mean and how to know if the current user belongs
 to those definitions?
 
 Well, Permission allows you to set different 'permissions' definitions along with the logic that determines if the current 
-session belongs to them. To do that library exposes special container `PermissionStore` that allows you to manipulate them freely.
+session belongs to them. To do that library exposes special container `PermPermissionStore` that allows you to manipulate them freely.
 
 ### Individual permissions
 
@@ -37,15 +37,15 @@ To define permissions individually `PermPermissionStore` exposes method `defineP
 [...]
 
 PermPermissionStore
-  .definePermission('permissionName', function (permissionName, transitionProperties) {
+  .definePermission('permissionName', /*@ngInject*/ function (permissionName, transitionProperties) {
         [...]
       });
   });
 ```
 
-Validation function accepts two parameters that can be used to implement more complex validation logic.
+Validation function are injected with any angular services. There are 2 local injectables available that can be used to implement more complex validation logic.
 
-| Parameter              | Description                                                               | 
+| Injectable Local       | Description                                                               | 
 | :--------------------- | :------------------------------------------------------------------------ |
 | `permissionName`       | String representing name of checked permission                            |
 | `transitionProperties` | TransitionProperties object storing properties of transited states/routes |
@@ -67,8 +67,8 @@ not corresponds to any server-related permissions. We can do that inside our top
 ```javascript
 angular
   .module('app', ['permission'])
-  .run(function (PermissionStore) {
-    PermissionStore
+  .run(function (PermPermissionStore) {
+    PermPermissionStore
       .definePermission('seeDashboard', function () {
         return true;
       });
@@ -84,8 +84,8 @@ valid. For that you can use promises and simply return them from validation func
 ```javascript
 PermPermissionStore
   // Define user permission calling back-end
-  .definePermission('hasValidSession', function () {
-    // Let's assume that User service calls backend API via $http and return promise:
+  .definePermission('hasValidSession', /*@ngInject*/function (Session) {
+    // Let's assume that Session service calls backend API via $http and return promise:
     // -- $q.resolve() means that session is active 
     // -- $q.reject() means that session expired
     return Session.checkSession();
@@ -99,7 +99,7 @@ difference from `definePermission` is that it accepts `Array` of permission name
 
 ```javascript
   [...]
-  .defineManyPermissions('permissionNamesArray', function (permissionName, transitionProperties) {
+  .defineManyPermissions('permissionNamesArray', /*@ngInject*/ function (permissionName, transitionProperties) {
         [...]
       });
   });
@@ -111,7 +111,7 @@ check if permission is valid. An example implementation of that showing with lit
 ```javascript
 var permissions = ['listMeeting', 'seeMeeting', 'editMeeting', 'deleteMeeting']
 
-PermPermissionStore.defineManyPermissions(permissions, function (permissionName) {
+PermPermissionStore.defineManyPermissions(permissions, /*@ngInject*/ function (permissionName) {
   return _.contains(permissions, permissionName);
 });
 ```
