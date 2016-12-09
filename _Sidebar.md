@@ -28,3 +28,4 @@ Migration
 
 - [2.3.x to 3.0.x](Migration-guide-2.3.x-to-3.0.x)
 - [3.x to 4.x](Migration-guide-3.x-to-4.x)
+- [4.x to 5.x](Migration-guide-4.x-to-5.x)

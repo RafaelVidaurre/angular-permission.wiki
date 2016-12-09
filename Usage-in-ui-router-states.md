@@ -18,7 +18,8 @@ Overview
   1. [Single rule redirection](#single-redirection-rule)
   2. [Multiple rule redirection](#multiple-redirection-rules)  
   3. [Dynamic redirection rules](#dynamic-redirection-rules)  
-4. [State access inheritance](#state-access-inheritance)
+4. [State permission inheritance](#state-permission-inheritance)
+5. [State redirection inheritance](#state-redirection-inheritance)
 
 
 Introduction
@@ -177,10 +178,10 @@ $stateProvider
     data: {
       permissions: {
         only: ['canReadAgenda','canEditAgenda'],
-         redirectTo: {
-           canReadAgenda: 'agendaList',
-           canEditAgenda: 'dashboard',
-           default: 'login'
+        redirectTo: {
+          canReadAgenda: 'agendaList',
+          canEditAgenda: 'dashboard',
+          default: 'login'
         }
       }
     }
@@ -291,7 +292,7 @@ $stateProvider
   })
 ```
 
-State access inheritance
+State permission inheritance
 ----------------------------
 
 Thanks to tree structure of ui-router states inside router all states permissions are inherited down the state tree. So there is no need to repeat yourself including the same permissions/roles in child states. They will be included in state authorization processes. Let's see how it works:
@@ -319,6 +320,64 @@ $stateProvider
 ```
 
 When user will try to edit one of agendas `PermStateAuthorization` service will check for required permissions building expression that concatenates parent permissions with `AND` operator. So service try resolve the following statement [`canReadAgenda` **OR** `MODERATOR`] **AND** [`canEditAgenda`] and if it's true will pass the user to the `agendas.edit` state.       
+
+State redirection inheritance
+----------------------------
+
+Inheritance of property `redirectTo` in child states works in exact similar manner as for permission `only` and `except` properties. For a given example:
+
+```javascript
+$stateProvider
+  .state('agendas', {
+    url: '/agendas',
+    [...]
+    data: {
+      permissions: {
+        only: ['canReadAgenda'],
+        redirectTo: {
+          canReadAgenda: 'dashboard',
+          default: 'login'
+        }
+      }
+    }
+  })
+  .state('agendas.edit', {
+    url: '/agendas/edit/:id',
+    [...]
+    data: {
+      permissions: {
+        only: ['canEditAgenda'],
+        redirectTo: {
+           canEditAgenda: 'agendas',
+           default: 'login'
+         }
+      }
+    }
+  })
+```
+
+As an outcome if user that does not have permission `canReadAgenda` will try to access state `agendas.edit` will be redirect to inherited from parent state rule state `dashboard`. So you will see that `agendas.edit` redirection rules are actually applied like that:
+
+```javascript
+$stateProvider
+  .state('agendas.edit', {
+    url: '/agendas/edit/:id',
+    [...]
+    data: {
+      permissions: {
+        only: ['canEditAgenda'],
+        redirectTo: {
+           canReadAgenda: 'dashboard',
+           canEditAgenda: 'agendas',
+           default: 'login'
+         }
+      }
+    }
+  })
+```
+
+> :bulb: **Note**   
+> Using redirectTo as string or function returning string will overwrite only default redirection rule and if any parent state have more specific rules applied they will take precedence over that rule. 
 
 ----------------------------
 
