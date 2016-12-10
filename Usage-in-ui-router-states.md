@@ -130,7 +130,7 @@ Property redirectTo
 Property redirectTo:
   - instructs `PermStateAuthorization` service how to handle unauthorized access
   - when used as `String` defines single redirection rule
-  - when used as `Objects` defines multiple redirection rules
+  - when used as `Objects` defines single/multiple redirection rules
   - when used as `Function` defines dynamic redirection rule(s)
 
 ### Single redirection rule
@@ -145,6 +145,27 @@ $stateProvider
       permissions: {
         except: ['anonymous'],
         redirectTo: 'login'
+      }
+    }
+  });
+```
+
+In order to pass additional properties like params use pass pass `redirectTo` as object. 
+
+```javascript
+$stateProvider
+  .state('dashboard', {
+    [...]
+    data: {
+      permissions: {
+        except: ['anonymous'],
+        redirectTo: {
+          state: 'login',
+          params: {
+            token: 'notSecret'
+            isAuthorized: 'true'
+          }
+        }
       }
     }
   });
