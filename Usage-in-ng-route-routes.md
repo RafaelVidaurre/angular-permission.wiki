@@ -4,7 +4,7 @@ Before start
 Make sure you are familiar with:
 - [Installation guide for angular-route](Installation-guide-for-ng-route) 
 - [Managing permissions](Managing-permissions)
-- [Manging roles](Managing-roles) 
+- [Managing roles](Managing-roles) 
 
 Overview
 ----------------------------
