@@ -115,6 +115,29 @@ And then passed in view to permission attributes:
 > :fire: **Important**   
 > Notice that functions are being passed as reference (without brackets `()`). It is required to allow later invocation. If you pass function with brackets, they simply won't work. 
 
+### Changing default directive behaviour
+
+In some situations you may want to use different behaviour in all permission directives without the the need to add `permission-on-authorized` and `permission-on-unauthorized` everywhere across your code. To do that you should to use `$permissionProvider` available config phase. 
+
+It exposes two methods `setDefaultOnAuthorizedMethod` and `setDefaultOnUnauthorizedMethod` that accepts as a string one of available methods defined in [PermPermissionStrategies](https://github.com/Narzerus/angular-permission/blob/ng1/src/permission/strategies/PermissionStrategies.js). Feel free to extend it and provide your own methods implementation there.
+
+```js
+app
+  .config(function ($permissionProvider) {
+    $permissionProvider.setDefaultOnAuthorizedMethod('attachElement');
+    $permissionProvider.setDefaultOnUnauthorizedMethod('detachElement');
+  })
+   .run(function (PermPermissionStrategies) {
+      PermPermissionStrategies.attachElement = function($element){
+        [...]
+      };
+  
+      PermPermissionStrategies.detachElement = function($element){
+        [...]
+      };
+    });
+```
+
 Async calls for permissions in initial states
 ----------------------------
 
