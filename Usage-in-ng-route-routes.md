@@ -4,7 +4,7 @@ Before start
 Make sure you are familiar with:
 - [Installation guide for angular-route](Installation-guide-for-ng-route) 
 - [Managing permissions](Managing-permissions)
-- [Manging roles](Managing-roles) 
+- [Managing roles](Managing-roles) 
 
 Overview
 ----------------------------
@@ -163,8 +163,8 @@ Redirection rules are represented by following values:
 | `Function`    | [`String`\|`Object`]       | Dynamic properties-based redirection          | 
 
 
-> :fire: **Important**   
-> Remember to define _default_ property that will handle fallback redirect for not defined permissions. Otherwise errors will thrown from either angular-permission or ng-route library.
+> :bulb: **Note**  
+> Use _default_ property that will handle fallback redirect for not defined permissions.
 
 The simplest example of multiple redirection rules are redirection based on pairs role/permission and state. When user is not granted to access the state will be redirected to `agendaList` if missing `canReadAgenda` permission or to `dashboard` when missing `canEditAgenda`. Property `default` is reserved for cases when you want handle specific cases leaving default redirection. 
 
