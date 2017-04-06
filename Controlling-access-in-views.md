@@ -12,6 +12,7 @@ Overview
   1. [Basic usage](#basic-usage)
   1. [Custom behaviour](#custom-behaviour)
 2. [Async calls for permissions in initial state](#async-calls-for-permissions-in-initial-states)
+3. [Suppressing warnings for undefined permissions](#suppressing-warnings-for-undefined-permissions)
 
 Permission directive
 ----------------------------
@@ -170,6 +171,19 @@ When using async calls to fetch permissions in initial states make sure that mod
       });
  });
 ```
+
+Suppressing warnings for undefined permissions
+----------------------------
+
+By default permission library expect you to have defined complete set of roles and permissions defined at the moment of initialization of the app. In same cases your permissions may change dynamically and you can't predict the closed list permissions. Then you wouldn't want your clients to see the warning in console right? To fix that, simply set flag `suppressUndefinedPermissionWarning` to `true` on your app configuration stage. 
+
+```js
+app
+  .config(function ($permissionProvider) {
+    $permissionProvider.suppressUndefinedPermissionWarning(true);
+  })
+```
+
 ----------------------------
 
 | **Next to read**: :point_right: [Installation guide for ui-router](Installation-guide-for-ui-router) |
