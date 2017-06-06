@@ -40,7 +40,7 @@ angular.module('app', [uiRouter, permission, uiPermission]);
 > :fire: **Important**   
 > Angular permission is using ui-router state decoration to be able to inherit permissions/roles from parent states. So make sure that `permission` and `permission.ui` modules are included just after ui-router as in example above to ensure execution order form angular dependency injection mechanism.
 
-
+<a name="known-issues"></a>
 Known issues
 ----------------------------
 
