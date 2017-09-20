@@ -99,7 +99,7 @@ When `PermStateAuthorization` service will be called it would expect user to hav
 
 You can find states that would require to verify access dynamically - often depending on parameters.     
 
-Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [PermTransitionProperties](TransitionProperties-object-in-ui-router) object to check weather he is able to do that.
+Let's imagine situation where user want to modify the invoice. We need to check every time if he is allowed to do that on state level. We are gonna use [PermTransitionProperties](TransitionProperties-object-in-ui-router) object to check whether he is able to do that.
 
 ```javascript
 $stateProvider
