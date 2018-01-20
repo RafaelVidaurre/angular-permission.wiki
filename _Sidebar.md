@@ -1,4 +1,4 @@
-![logo](https://i.imgsafe.org/b825014a87.jpg)
+![logo](https://image.ibb.co/ifhPMw/5f1b7b3.jpg)
 
 Basics
 ----------------------------
