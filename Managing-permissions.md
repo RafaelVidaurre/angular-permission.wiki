@@ -112,7 +112,7 @@ check if permission is valid. An example implementation of that showing with lit
 var permissions = ['listMeeting', 'seeMeeting', 'editMeeting', 'deleteMeeting']
 
 PermPermissionStore.defineManyPermissions(permissions, /*@ngInject*/ function (permissionName) {
-  return _.contains(permissions, permissionName);
+  return _.includes(permissions, permissionName);
 });
 ```
 
