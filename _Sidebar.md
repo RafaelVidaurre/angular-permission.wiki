@@ -1,6 +1,6 @@
 ![logo](https://image.ibb.co/ifhPMw/5f1b7b3.jpg)
 
-Basicssdsdsdc
+Basics
 ----------------------------
 
 - [Managing permissions](Managing-permissions)
